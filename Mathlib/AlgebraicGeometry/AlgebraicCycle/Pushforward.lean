@@ -38,15 +38,15 @@ variable {R S : Type*} [CommRing R] [IsDedekindDomain R]
 noncomputable def idealNormHom (R : Type*) {S : Type*} [CommRing R] [IsDedekindDomain R]
     [CommRing S] [IsDedekindDomain S] [Algebra R S] [Module.Finite R S] [Module.Free R S] :
     nonZeroDivisors (Ideal S) →* nonZeroDivisors (Ideal R) where
-  toFun I := ⟨Ideal.spanNorm R I.1, mem_nonZeroDivisors_of_ne_zero (by
+  toFun I := ⟨Ideal.spanNorm R I.val, mem_nonZeroDivisors_of_ne_zero (by
     rw [ne_eq, Ideal.zero_eq_bot, Ideal.spanNorm_eq_bot_iff]
-    exact nonZeroDivisors.ne_zero I.2)⟩
+    exact nonZeroDivisors.ne_zero I.property)⟩
   map_one' := by
     ext1
     simpa [Submonoid.coe_one, Ideal.one_eq_top] using Ideal.spanNorm_top (S := S) R
   map_mul' I J := by
     ext1
-    exact Ideal.spanNorm_mul (R := R) I.1 J.1
+    exact Ideal.spanNorm_mul (R := R) I.val J.val
 
 /-- Well-definedness of `idealNormHom` on `ClassGroup S`: if `ClassGroup.mk0 I = ClassGroup.mk0 J`,
 then `ClassGroup.mk0 (idealNormHom R I) = ClassGroup.mk0 (idealNormHom R J)`.
@@ -72,7 +72,7 @@ lemma classGroupNorm_wellDefined (I J : nonZeroDivisors (Ideal S))
     intro h0
     apply ha_ne
     rw [← had, h0, IsLocalization.mk'_zero]
-  have hid : Ideal.span {d.1} * I.1 = Ideal.span {n} * J.1 := by
+  have hid : Ideal.span {d.val} * I.val = Ideal.span {n} * J.val := by
     apply FractionalIdeal.coeIdeal_injective (K := FractionRing S)
     simp only [FractionalIdeal.coeIdeal_mul, FractionalIdeal.coeIdeal_span_singleton]
     have hmul : (FractionalIdeal.mk0 (FractionRing S) I).1 =
@@ -98,17 +98,17 @@ lemma classGroupNorm_wellDefined (I J : nonZeroDivisors (Ideal S))
     rw [FractionalIdeal.spanSingleton_mul_spanSingleton, ← had,
       IsLocalization.mul_mk'_eq_mk'_of_mul]
     simp [mul_comm]
-  have hnorm : Ideal.span {Algebra.intNorm R S d.1} * Ideal.spanNorm R I.1 =
-      Ideal.span {Algebra.intNorm R S n} * Ideal.spanNorm R J.1 := by
+  have hnorm : Ideal.span {Algebra.intNorm R S d.val} * Ideal.spanNorm R I.val =
+      Ideal.span {Algebra.intNorm R S n} * Ideal.spanNorm R J.val := by
     rw [← Ideal.spanNorm_singleton (R := R), ← Ideal.spanNorm_singleton (R := R),
       ← Ideal.spanNorm_mul (R := R), ← Ideal.spanNorm_mul (R := R), hid]
-  have hnd_ne : Ideal.span {Algebra.intNorm R S d.1} ≠ ⊥ := by
+  have hnd_ne : Ideal.span {Algebra.intNorm R S d.val} ≠ ⊥ := by
     rw [← Ideal.spanNorm_singleton (R := R), ne_eq, Ideal.spanNorm_eq_bot_iff]
-    exact Ideal.span_singleton_eq_bot.not.mpr (nonZeroDivisors.ne_zero d.2)
+    exact Ideal.span_singleton_eq_bot.not.mpr (nonZeroDivisors.ne_zero d.property)
   have hnn_ne : Ideal.span {Algebra.intNorm R S n} ≠ ⊥ := by
     rw [← Ideal.spanNorm_singleton (R := R), ne_eq, Ideal.spanNorm_eq_bot_iff]
     exact Ideal.span_singleton_eq_bot.not.mpr hn_ne
-  have hmk : ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S d.1},
+  have hmk : ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S d.val},
         mem_nonZeroDivisors_of_ne_zero hnd_ne⟩ *
       ClassGroup.mk0 (idealNormHom R I) =
       ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S n},
@@ -116,7 +116,7 @@ lemma classGroupNorm_wellDefined (I J : nonZeroDivisors (Ideal S))
       ClassGroup.mk0 (idealNormHom R J) := by
     rw [← map_mul, ← map_mul]
     congr 1; ext1; exact hnorm
-  have h1d : ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S d.1},
+  have h1d : ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S d.val},
       mem_nonZeroDivisors_of_ne_zero hnd_ne⟩ = 1 :=
     (ClassGroup.mk0_eq_one_iff _).mpr ⟨⟨_, rfl⟩⟩
   have h1n : ClassGroup.mk0 ⟨Ideal.span {Algebra.intNorm R S n},
@@ -183,7 +183,7 @@ theorem weilChowGroupPushforward_comp_pullback
   rw [← map_pow]
   congr 1
   ext1
-  exact Ideal.relNorm_algebraMap S I.1
+  exact Ideal.relNorm_algebraMap S I.val
 
 end Pushforward
 

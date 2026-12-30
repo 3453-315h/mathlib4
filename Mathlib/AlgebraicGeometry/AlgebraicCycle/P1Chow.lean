@@ -515,7 +515,7 @@ theorem p1Degree_p1PrincipalDivisor (f : (FractionRing (Polynomial ℚ))ˣ)
             p1ResidueDegree v) := by
       ext v
       change dedekindOrderAtPoint f ⟨v.asIdeal, v.isPrime⟩ * p1ResidueDegree v = _
-      simp only [dedekindOrderAtPoint, dif_pos v.ne_bot,
+      simp only [dedekindOrderAtPoint, dite_eq_left v.ne_bot,
         dedekindOrderAt_mk' v hn ⟨d, hd_mem⟩ f hmk, sub_mul]
     rw [h_eq, finsum_sub_distrib hfin_n hfin_d,
       poly_weighted_count_eq_natDegree n hn, poly_weighted_count_eq_natDegree d hd]
@@ -555,7 +555,7 @@ theorem ker_le_p1RationallyEquivalentToZero :
       intro hbot
       subst hbot
       exact hx (by simp [dedekindOrderAtPoint])
-    simp only [dedekindOrderAtPoint, dif_pos hne] at hx
+    simp only [dedekindOrderAtPoint, dite_eq_left hne] at hx
     change D.1.1 ⟨P, hP⟩ ≠ 0
     rw [hg ⟨P, hP, hne⟩]
     exact hx
@@ -578,7 +578,7 @@ theorem ker_le_p1RationallyEquivalentToZero :
         congr 1; ext v
         change D.1.1 ⟨v.asIdeal, v.isPrime⟩ * p1ResidueDegree v =
           dedekindOrderAtPoint g ⟨v.asIdeal, v.isPrime⟩ * p1ResidueDegree v
-        simp only [dedekindOrderAtPoint, dif_pos v.ne_bot, hg v]
+        simp only [dedekindOrderAtPoint, dite_eq_left v.ne_bot, hg v]
       simp only [p1Degree, AddMonoidHom.coe_mk, ZeroHom.coe_mk, p1DegreeFun] at hD h0
       linarith
   rw [hD_eq]

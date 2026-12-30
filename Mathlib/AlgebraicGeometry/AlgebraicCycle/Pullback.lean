@@ -156,7 +156,7 @@ lemma codimOnePullbackFun_supportLocallyFinite (f : R →+* S) (D : CodimOneCycl
       | some m =>
         simp only [S_set, hfac, Set.mem_setOf_eq]
         refine ⟨hirr, ?_⟩
-        rw [Associates.count, dif_pos hirr, hfac] at hcount_ne
+        rw [Associates.count, dite_eq_left hirr, hfac] at hcount_ne
         exact Multiset.count_pos.mp (Nat.pos_of_ne_zero hcount_ne)
     · exact absurd rfl hz_supp
     · exact absurd rfl hz_supp
@@ -203,7 +203,7 @@ lemma codimOnePullback_apply_heightOne (f : R →+* S) (D : CodimOneCycle R)
       else 0 := by
   change codimOnePullbackFun f D ⟨w.asIdeal, w.isPrime⟩ = _
   dsimp only [codimOnePullbackFun]
-  rw [dif_pos w.ne_bot]
+  rw [dite_eq_left w.ne_bot]
 
 /-- On a single height-1 prime `v` of `R`, `ClassGroup.map f hf` sends `[v]` to
 `∑_w e(w / v) • [w]` in `Additive (ClassGroup S)`. -/
@@ -410,7 +410,7 @@ lemma codimOneToClassGroup_codimOnePullback (f : R →+* S) (hf : Function.Injec
     eq_comap_of_ramificationCount_ne_zero f hf v w hram
   have hcomap_ne : Ideal.comap f w.asIdeal ≠ ⊥ := by
     rw [← hcomap_eq]; exact v.ne_bot
-  rw [dif_pos hcomap_ne]
+  rw [dite_eq_left hcomap_ne]
   have hv_eq : (⟨Ideal.comap f w.asIdeal, w.isPrime.comap f, hcomap_ne⟩ : HeightOneSpectrum R) = v := by
     ext1; exact hcomap_eq.symm
   rw [hv_eq, show (⟨Ideal.comap f w.asIdeal, w.isPrime.comap f⟩ : PrimeSpectrum R) =
